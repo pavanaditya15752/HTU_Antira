@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Team – Referat für antirassistische Arbeit – HTU Confluence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sidebar-bg: #1c2333; --sidebar-hover: #2c3549; --sidebar-text: #c7ccd9;
+    --sidebar-muted: #8993a4; --sidebar-orange: #f4813f;
+    --topbar-h: 48px; --sidebar-w: 280px;
+    --link: #c0392b; --border: #ebecf0; --muted: #6b778c; --text: #172b4d;
+  }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; background: #fff; color: var(--text); display: flex; flex-direction: column; }
+
+  .topbar { background: var(--sidebar-bg); height: var(--topbar-h); display: flex; align-items: center; padding: 0 16px; gap: 10px; position: sticky; top: 0; z-index: 200; flex-shrink: 0; }
+  .topbar .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .topbar .logo .icon { width: 24px; height: 24px; background: #0052cc; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; }
+  .topbar .space { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .topbar .acts { margin-left: auto; display: flex; gap: 4px; }
+  .topbar .acts a { color: rgba(255,255,255,0.65); font-size: 12px; padding: 5px 10px; border-radius: 3px; text-decoration: none; transition: background .15s; }
+  .topbar .acts a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .topbar .acts .edit { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
+
+  .layout { display: flex; flex: 1; overflow: hidden; }
+
+  .sidebar { width: var(--sidebar-w); background: var(--sidebar-bg); flex-shrink: 0; overflow-y: auto; height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+  .sb-head { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .sb-icon { width: 30px; height: 30px; background: var(--sidebar-orange); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .sb-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .sb-nav { padding: 6px 0; }
+  .sb-item { display: flex; align-items: center; gap: 8px; padding: 7px 16px; color: var(--sidebar-text); text-decoration: none; font-size: 13px; cursor: pointer; border-left: 3px solid transparent; transition: background .1s; }
+  .sb-item:hover { background: var(--sidebar-hover); }
+  .sb-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; }
+  .sb-lbl { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sidebar-muted); padding: 12px 16px 4px; }
+  .sb-div { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 6px 0; }
+  .tree-item { display: flex; align-items: center; padding: 5px 16px 5px 24px; font-size: 12.5px; color: var(--sidebar-text); text-decoration: none; cursor: pointer; transition: background .1s; border-left: 3px solid transparent; }
+  .tree-item:hover { background: var(--sidebar-hover); }
+  .tree-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; font-weight: 600; }
+  .tree-item.l2 { padding-left: 36px; }
+  .tree-item.l3 { padding-left: 48px; }
+  .tree-item.l4 { padding-left: 58px; }
+
+  .content-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+  .ctopbar { padding: 9px 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: #fff; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+  .ctopbar a { color: var(--muted); text-decoration: none; }
+  .ctopbar a:hover { text-decoration: underline; color: var(--link); }
+  .ctopbar .cur { color: var(--text); font-weight: 500; }
+  .ctopbar .cacts { margin-left: auto; display: flex; gap: 6px; }
+  .ctopbar .cacts a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 3px 9px; border: 1px solid var(--border); border-radius: 3px; }
+  .ctopbar .cacts a:hover { background: #f4f5f7; }
+
+  .cmain { padding: 32px 40px 60px; max-width: 900px; }
+  .page-title { font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .byline { font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+  .byline a { color: var(--link); text-decoration: none; }
+  .cmain h2 { font-size: 18px; font-weight: 600; color: var(--text); margin: 30px 0 14px; }
+  .cmain h2:first-of-type { margin-top: 0; }
+  .cmain p { font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+  .cmain a { color: var(--link); text-decoration: none; }
+  .cmain a:hover { text-decoration: underline; }
+  .cmain strong { font-weight: 600; }
+  hr.hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  .info-panel { background: #f4f5f7; border: 1px solid var(--border); border-radius: 3px; padding: 12px 16px; margin: 12px 0; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .info-panel .pi { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .info-panel p { margin: 0; }
+
+  /* TEAM GRID */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 16px 0 28px; }
+  @media (max-width: 500px) { .team-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+
+  .team-card { background: #fff; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; transition: box-shadow .15s, border-color .15s; }
+  .team-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.1); border-color: #b3d4ff; }
+  .team-card .photo { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, #eaecf3 0%, #d0d5e8 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+  .team-card .photo .initials { width: 64px; height: 64px; background: var(--sidebar-bg); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 20px; font-weight: 700; letter-spacing: .05em; }
+  .team-card .photo .photo-hint { position: absolute; bottom: 7px; right: 7px; background: rgba(0,0,0,0.4); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 2px; font-style: italic; }
+  .team-card .info { padding: 12px; }
+  .team-card .info h3 { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .team-card .info .role { display: inline-block; font-size: 11px; font-weight: 700; color: var(--link); background: #fde8e5; padding: 2px 7px; border-radius: 3px; margin-bottom: 7px; }
+  .team-card .info .email { font-size: 11.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .team-card .info .email a { color: var(--link); font-size: 11.5px; word-break: break-all; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  .col-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 3px; padding: 13px; }
+  .col-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+  .col-box p { font-size: 13.5px; margin-bottom: 5px; }
+  .col-box a { color: var(--link); font-size: 13.5px; }
+
+  .page-card { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: #fff; border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--text); transition: background .1s, border-color .15s; margin: 7px 0; }
+  .page-card:hover { background: #f4f5f7; border-color: #b3d4ff; }
+  .page-card .pci { font-size: 20px; }
+  .page-card .pct { font-size: 14px; font-weight: 600; color: var(--link); }
+  .page-card .pcs { font-size: 12px; color: var(--muted); }
+
+  .like-bar { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .like-btn { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; cursor: pointer; font-size: 13px; color: var(--muted); font-family: inherit; transition: background .1s; }
+  .like-btn:hover { background: #f4f5f7; }
+  .comment-box { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: #0052cc; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .comment-input { flex: 1; border: 1px solid var(--border); border-radius: 3px; padding: 8px 12px; font-size: 13px; color: var(--muted); background: #f4f5f7; }
+
+  .cf-footer { background: var(--sidebar-bg); color: rgba(255,255,255,0.35); padding: 20px 40px; font-size: 11.5px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .cf-footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 5px; }
+  .cf-footer .atl { margin-top: 8px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.22); letter-spacing: .12em; text-transform: uppercase; }
+
+  @media (max-width: 768px) { .sidebar { display: none; } .cmain { padding: 20px 16px 40px; } .ctopbar { padding: 8px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#" class="logo"><div class="icon">C</div> Confluence</a>
+  <span class="space">/ HTU</span>
+  <div class="acts">
+    <a href="#" class="edit">✏️ Edit</a>
+    <a href="#">💬 View inline comments</a>
+    <a href="#">☆ Save for later</a>
+    <a href="#">👁 Watch</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="sb-icon">H</div>
+      <div class="sb-name">HTU</div>
+    </div>
+    <div class="sb-nav">
+      <a class="sb-item active"><span>📄</span> Pages</a>
+      <a class="sb-item"><span>📅</span> Calendars</a>
+    </div>
+    <div class="sb-lbl">PAGE TREE</div>
+    <a href="#" class="tree-item l2">HTU Wien (Hochschülerinnen- und Hochschülerschaft…)</a>
+    <a href="#" class="tree-item l3">Universitätsvertretung (UV)</a>
+    <a href="#" class="tree-item l3">Vorsitz</a>
+    <a href="#" class="tree-item l3" style="color:#fff; font-weight:600;">▾ Referate</a>
+    <a href="wiki-antirassismus.html" class="tree-item l4">Referat für antirassistische Arbeit (AntiRa)</a>
+    <a href="wiki-team.html" class="tree-item active" style="padding-left:70px; font-size:12px;">Das Team</a>
+    <a href="#" class="tree-item l4">Referat für Ausländische Studierende (AuRef)</a>
+    <a href="#" class="tree-item l4">Referat für Barrierefreiheit (BarRef)</a>
+    <a href="#" class="tree-item l4">Referat für Bildung und Politik (Bipol)</a>
+    <a href="#" class="tree-item l4">Referat für Digitalisierung und Infrastruktur (Infra)</a>
+    <a href="#" class="tree-item l4">Referat für Gleichbehandlung und Feminismus (Gleichref)</a>
+    <a href="#" class="tree-item l4">Referat für Internationale Angelegenheiten (IAref)</a>
+    <a href="#" class="tree-item l4">Referat für kritische Gesellschaftspolitik (Kripo)</a>
+    <a href="#" class="tree-item l4">Referat für Nachhaltigkeit</a>
+    <a href="#" class="tree-item l4">Referat für Organisation und Kultur (Ork)</a>
+    <a href="#" class="tree-item l4">Referat für Queer-Angelegenheiten</a>
+    <a href="#" class="tree-item l4">Referat für Sozialpolitik (Sozref)</a>
+    <a href="#" class="tree-item l4">Referat für Sport</a>
+  </aside>
+
+  <div class="content-wrap">
+    <div class="ctopbar">
+      <a href="#">Pages</a><span>/</span><span>…</span><span>/</span>
+      <a href="#">Referate</a><span>/</span>
+      <a href="wiki-antirassismus.html">Referat für antirassistische Arbeit (AntiRa)</a><span>/</span>
+      <span class="cur">Das Team</span>
+      <div class="cacts"><a href="#">📊 Analytics</a></div>
+    </div>
+
+    <div class="cmain">
+      <h1 class="page-title">Das Team / The Team</h1>
+      <p class="byline">Created by <a href="#">AntiRa Team</a>, last updated on <a href="#">März 2025</a> · 1 minute read</p>
+
+      <div class="info-panel">
+        <span class="pi">ℹ️</span>
+        <p>Dies sind die aktuellen Mitglieder des Referats für antirassistische Arbeit. / These are the current members of the Department for Anti-Racist Work. Please update when changes occur.</p>
+      </div>
+
+      <!-- LEADERSHIP -->
+      <h2>Leitung / Leadership</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="photo">
+            <div class="initials">H</div>
+            <span class="photo-hint">Add photo</span>
+          </div>
+          <div class="info">
+            <h3>Hassan</h3>
+            <span class="role">Referatsleitung</span>
+            <div class="email">✉️ <a href="mailto:antira@htu.at">antira@htu.at</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEMBERS -->
+      <h2>Teammitglieder / Members</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="photo" style="background: linear-gradient(135deg,#e8f0f8,#c8d8ec);">
+            <div class="initials">H</div>
+            <span class="photo-hint">Add photo</span>
+          </div>
+          <div class="info">
+            <h3>Hannah</h3>
+            <span class="role">Teammitglied</span>
+            <div class="email">✉️ <a href="mailto:antira@htu.at">antira@htu.at</a></div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="photo" style="background: linear-gradient(135deg,#f0ece8,#ddd0c0);">
+            <div class="initials">P</div>
+            <span class="photo-hint">Add photo</span>
+          </div>
+          <div class="info">
+            <h3>Pavan</h3>
+            <span class="role">Teammitglied</span>
+            <div class="email">✉️ <a href="mailto:antira@htu.at">antira@htu.at</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-panel">
+        <span class="pi">➕</span>
+        <p><strong>Mitmachen? / Want to join?</strong> &nbsp; <a href="mailto:antira@htu.at">antira@htu.at</a> &nbsp;·&nbsp; <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a></p>
+      </div>
+
+      <hr class="hr">
+
+      <h2>Kontakt / Contact</h2>
+      <div class="two-col">
+        <div class="col-box">
+          <h4>✉️ General Contact</h4>
+          <p>📧 <a href="mailto:antira@htu.at">antira@htu.at</a></p>
+          <p>📸 <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a></p>
+          <p>🔔 <a href="https://forms.htu.at/meldestelle" target="_blank">Anonyme Meldestelle</a></p>
+        </div>
+        <div class="col-box">
+          <h4>📍 Standort</h4>
+          <p>HTU Wien · Karlsplatz 13, 1040 Wien<br>Hauptgebäude · 1. Hof · Stiege 4 · EG</p>
+          <p><a href="https://maps.google.com/?q=TU+Wien+Hauptgeb%C3%A4ude,+Karlsplatz+13,+1040+Wien" target="_blank">→ Google Maps</a></p>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <a href="wiki-antirassismus.html" class="page-card">
+        <span class="pci">←</span>
+        <div>
+          <div class="pct">Zurück zur Hauptseite / Back to main page</div>
+          <div class="pcs">Referat für antirassistische Arbeit (AntiRa)</div>
+        </div>
+      </a>
+
+      <div class="like-bar">
+        <button class="like-btn" onclick="this.style.background='#e3fcef';this.style.color='#006644';">👍 Like</button>
+        <span>Be the first to like this</span>
+      </div>
+      <div class="comment-box" style="margin-top:18px;">
+        <div class="comment-avatar">A</div>
+        <div class="comment-input">Write a comment…</div>
+      </div>
+    </div>
+
+    <div class="cf-footer">
+      <div>Powered by a free <strong style="color:rgba(255,255,255,0.5);">Atlassian Confluence Community License</strong> granted to admin@htu.at. &nbsp;<a href="#">Evaluate Confluence today.</a></div>
+      <div style="margin-top:4px;">Powered by Atlassian Confluence 9.1.1 &nbsp;·&nbsp; <a href="#">Report a bug</a> &nbsp;·&nbsp; <a href="#">Atlassian News</a></div>
+      <div class="atl">⬡ ATLASSIAN</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

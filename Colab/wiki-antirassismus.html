@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Referat für antirassistische Arbeit (AntiRa) – HTU Confluence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sidebar-bg: #1c2333;
+    --sidebar-hover: #2c3549;
+    --sidebar-text: #c7ccd9;
+    --sidebar-muted: #8993a4;
+    --sidebar-orange: #f4813f;
+    --topbar-bg: #1c2333;
+    --topbar-h: 48px;
+    --sidebar-w: 280px;
+    --link: #c0392b;
+    --border: #ebecf0;
+    --muted: #6b778c;
+    --text: #172b4d;
+  }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; background: #fff; color: var(--text); display: flex; flex-direction: column; }
+
+  /* TOPBAR */
+  .topbar { background: var(--topbar-bg); height: var(--topbar-h); display: flex; align-items: center; padding: 0 16px; gap: 10px; position: sticky; top: 0; z-index: 200; flex-shrink: 0; }
+  .topbar .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .topbar .logo .icon { width: 24px; height: 24px; background: #0052cc; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; }
+  .topbar .space { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .topbar .acts { margin-left: auto; display: flex; gap: 4px; }
+  .topbar .acts a { color: rgba(255,255,255,0.65); font-size: 12px; padding: 5px 10px; border-radius: 3px; text-decoration: none; transition: background .15s; }
+  .topbar .acts a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .topbar .acts .edit { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
+
+  /* LAYOUT */
+  .layout { display: flex; flex: 1; overflow: hidden; }
+
+  /* SIDEBAR */
+  .sidebar { width: var(--sidebar-w); background: var(--sidebar-bg); flex-shrink: 0; overflow-y: auto; height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+  .sb-head { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .sb-icon { width: 30px; height: 30px; background: var(--sidebar-orange); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .sb-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .sb-nav { padding: 6px 0; }
+  .sb-item { display: flex; align-items: center; gap: 8px; padding: 7px 16px; color: var(--sidebar-text); text-decoration: none; font-size: 13px; cursor: pointer; border-left: 3px solid transparent; transition: background .1s; }
+  .sb-item:hover { background: var(--sidebar-hover); }
+  .sb-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; }
+  .sb-lbl { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sidebar-muted); padding: 12px 16px 4px; }
+  .sb-div { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 6px 0; }
+  .tree-item { display: flex; align-items: center; padding: 5px 16px 5px 24px; font-size: 12.5px; color: var(--sidebar-text); text-decoration: none; cursor: pointer; transition: background .1s; border-left: 3px solid transparent; }
+  .tree-item:hover { background: var(--sidebar-hover); }
+  .tree-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; font-weight: 600; }
+  .tree-item.l2 { padding-left: 36px; }
+  .tree-item.l3 { padding-left: 48px; }
+  .tree-item.l4 { padding-left: 58px; }
+
+  /* CONTENT */
+  .content-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+  .ctopbar { padding: 9px 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: #fff; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+  .ctopbar a { color: var(--muted); text-decoration: none; }
+  .ctopbar a:hover { text-decoration: underline; color: var(--link); }
+  .ctopbar .cur { color: var(--text); font-weight: 500; }
+  .ctopbar .cacts { margin-left: auto; display: flex; gap: 6px; }
+  .ctopbar .cacts a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 3px 9px; border: 1px solid var(--border); border-radius: 3px; }
+  .ctopbar .cacts a:hover { background: #f4f5f7; }
+
+  .cmain { padding: 32px 40px 60px; max-width: 860px; }
+  .page-title { font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 5px; line-height: 1.2; }
+  .byline { font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+  .byline a { color: var(--link); text-decoration: none; }
+
+  .cmain h2 { font-size: 18px; font-weight: 600; color: var(--text); margin: 30px 0 10px; line-height: 1.3; }
+  .cmain h2:first-of-type { margin-top: 0; }
+  .cmain h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 18px 0 7px; }
+  .cmain p { font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+  .cmain a { color: var(--link); text-decoration: none; }
+  .cmain a:hover { text-decoration: underline; }
+  .cmain ul, .cmain ol { padding-left: 22px; margin-bottom: 14px; }
+  .cmain li { font-size: 14px; line-height: 1.7; margin-bottom: 3px; }
+  .cmain strong { font-weight: 600; }
+  hr.hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  .info-panel { background: #f4f5f7; border: 1px solid var(--border); border-radius: 3px; padding: 12px 16px; margin: 12px 0; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .info-panel .pi { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .info-panel p { margin: 0; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+  .col-box { background: #f9fafb; border: 1px solid var(--border); border-radius: 3px; padding: 13px; }
+  .col-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; }
+  .col-box p { font-size: 13.5px; margin-bottom: 5px; }
+  .col-box a { color: var(--link); font-size: 13.5px; }
+
+  table.t { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+  table.t th { background: #f4f5f7; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 7px 11px; border: 1px solid var(--border); text-align: left; }
+  table.t td { padding: 8px 11px; border: 1px solid var(--border); vertical-align: top; }
+  table.t tr:hover td { background: #fafbfc; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .badge.g { background: #e3fcef; color: #006644; }
+  .badge.y { background: #fffae6; color: #974f0c; }
+  .badge.gr { background: #ebecf0; color: #42526e; }
+
+  .expand { border: 1px solid var(--border); border-radius: 3px; margin: 10px 0; }
+  .exp-trigger { padding: 8px 13px; background: #f4f5f7; font-size: 13px; font-weight: 500; color: var(--link); cursor: pointer; display: flex; align-items: center; gap: 7px; user-select: none; }
+  .exp-trigger:hover { background: #ebecf0; }
+  .exp-trigger .arr { font-size: 10px; transition: transform .2s; }
+  .exp-trigger.open .arr { transform: rotate(90deg); }
+  .exp-body { display: none; padding: 12px 13px; border-top: 1px solid var(--border); }
+  .exp-body.open { display: block; }
+
+  .page-card { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: #fff; border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--text); transition: background .1s, border-color .15s; margin: 7px 0; }
+  .page-card:hover { background: #f4f5f7; border-color: #b3d4ff; }
+  .page-card .pci { font-size: 20px; }
+  .page-card .pct { font-size: 14px; font-weight: 600; color: var(--link); }
+  .page-card .pcs { font-size: 12px; color: var(--muted); }
+
+  .like-bar { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .like-btn { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; cursor: pointer; font-size: 13px; color: var(--muted); font-family: inherit; transition: background .1s; }
+  .like-btn:hover { background: #f4f5f7; }
+  .comment-box { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: #0052cc; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .comment-input { flex: 1; border: 1px solid var(--border); border-radius: 3px; padding: 8px 12px; font-size: 13px; color: var(--muted); background: #f4f5f7; }
+
+  .cf-footer { background: var(--sidebar-bg); color: rgba(255,255,255,0.35); padding: 20px 40px; font-size: 11.5px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .cf-footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 5px; }
+  .cf-footer .atl { margin-top: 8px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.22); letter-spacing: .12em; text-transform: uppercase; }
+
+  @media (max-width: 768px) { .sidebar { display: none; } .cmain { padding: 20px 16px 40px; } .ctopbar { padding: 8px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#" class="logo"><div class="icon">C</div> Confluence</a>
+  <span class="space">/ HTU</span>
+  <div class="acts">
+    <a href="#" class="edit">✏️ Edit</a>
+    <a href="#">💬 View inline comments</a>
+    <a href="#">☆ Save for later</a>
+    <a href="#">👁 Watch</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="sb-icon">H</div>
+      <div class="sb-name">HTU</div>
+    </div>
+    <div class="sb-nav">
+      <a class="sb-item active"><span>📄</span> Pages</a>
+      <a class="sb-item"><span>📅</span> Calendars</a>
+    </div>
+    <div class="sb-lbl">PAGE TREE</div>
+    <a href="#" class="tree-item l2">HTU Wien (Hochschülerinnen- und Hochschülerschaft an der Technischen Universit…</a>
+    <a href="#" class="tree-item l3">Universitätsvertretung (UV)</a>
+    <a href="#" class="tree-item l3">Vorsitz</a>
+    <a href="#" class="tree-item l3" style="color:#fff; font-weight:600;">▾ Referate</a>
+    <a href="wiki-antirassismus.html" class="tree-item l4 active">Referat für antirassistische Arbeit (AntiRa)</a>
+    <a href="wiki-team.html" class="tree-item" style="padding-left:70px; font-size:12px;">Das Team</a>
+    <a href="#" class="tree-item l4">Referat für Ausländische Studierende (AuRef)</a>
+    <a href="#" class="tree-item l4">Referat für Barrierefreiheit (BarRef)</a>
+    <a href="#" class="tree-item l4">Referat für Bildung und Politik (Bipol)</a>
+    <a href="#" class="tree-item l4">Referat für Digitalisierung und Infrastruktur (Infra)</a>
+    <a href="#" class="tree-item l4">Referat für fachliche und studienbezogene Beratung…</a>
+    <a href="#" class="tree-item l4">Referat für Finanz-, Wirtschafts- und Vermögensangelegenheiten (Wiref)</a>
+    <a href="#" class="tree-item l4">Referat für Gleichbehandlung und Feminismus (Gleichref)</a>
+    <a href="#" class="tree-item l4">Referat für Informations- und Öffentlichkeitsarbeit…</a>
+    <a href="#" class="tree-item l4">Referat für Internationale Angelegenheiten (IAref)</a>
+    <a href="#" class="tree-item l4">Referat für kritische Gesellschaftspolitik (Kripo)</a>
+    <a href="#" class="tree-item l4">Referat für Nachhaltigkeit</a>
+    <a href="#" class="tree-item l4">Referat für Organisation und Kultur (Ork)</a>
+    <a href="#" class="tree-item l4">Referat für Queer-Angelegenheiten</a>
+    <a href="#" class="tree-item l4">Referat für Sozialpolitik (Sozref)</a>
+    <a href="#" class="tree-item l4">Referat für Sport</a>
+  </aside>
+
+  <div class="content-wrap">
+    <div class="ctopbar">
+      <a href="#">Pages</a><span>/</span><span>…</span><span>/</span>
+      <a href="#">Referate</a><span>/</span>
+      <span class="cur">Referat für antirassistische Arbeit (AntiRa)</span>
+      <div class="cacts"><a href="#">📊 Analytics</a></div>
+    </div>
+
+    <div class="cmain">
+      <h1 class="page-title">Referat für antirassistische Arbeit (AntiRa)</h1>
+      <p class="byline">Created by <a href="#">AntiRa Team</a>, last updated on <a href="#">März 2025</a> · 2 minute read</p>
+
+      <p style="font-size:17px; font-weight:500; margin-bottom:22px;">
+        So kontaktierst du das Referat für antirassistische Arbeit: <a href="mailto:antira@htu.at" style="color:var(--link); font-weight:600;">antira@htu.at</a>
+      </p>
+
+      <h2>Aufgaben des Referats / About Us</h2>
+
+      <p>Rassistische Strukturen sind noch immer tief in unserer Gesellschaft verankert – und auch an der Universität fehlt das Bewusstsein dafür an vielen Stellen. Das muss sich ändern, und dafür setzen wir uns aktiv ein. Wir sind ein diverses Team aus Studierenden, denen antirassistische Arbeit eine echte Herzensangelegenheit ist.</p>
+
+      <p>Racist structures are still deeply entrenched in our society, and awareness is still lacking in many places. We are a diverse team of students committed to equal coexistence and a discrimination-free environment at TU Wien.</p>
+
+      <div class="info-panel">
+        <span class="pi">📌</span>
+        <p>Willst du anonym Vorfälle von <strong>Diskriminierung aufgrund von Religion, Hautfarbe oder Herkunft</strong> melden? → <a href="https://forms.htu.at/meldestelle" target="_blank">Anonyme Meldestelle</a> &nbsp;/&nbsp; Want to anonymously report discrimination? → <a href="https://forms.htu.at/meldestelle" target="_blank">Anonymous reporting form</a></p>
+      </div>
+
+      <ul>
+        <li>🤝 <strong>Individuelle Beratung / Individual counselling</strong> – vertrauliche Unterstützung bei rassistischen Vorfällen</li>
+        <li>📢 <strong>Workshops &amp; Veranstaltungen / Events</strong> – Sensibilisierung und sichere Räume für Austausch</li>
+        <li>🔗 <strong>Weitervermittlung / Referrals</strong> – Vernetzung mit Unterstützungsorganisationen in Wien</li>
+        <li>📣 <strong>Politische Arbeit / Political advocacy</strong> – aktiver Einsatz für strukturelle Veränderungen</li>
+      </ul>
+
+      <hr class="hr">
+
+      <h2>Journaldienstzeiten / Office Hours</h2>
+
+      <p>Die Sprechstunden bieten einen vertraulichen Rahmen für Diskriminierungsfälle. Im laufenden Semester ausschließlich nach <strong>Terminvereinbarung per E-Mail</strong>. Zoom-Termine möglich. / Office hours by appointment via email only. Zoom available on request.</p>
+
+      <div class="two-col">
+        <div class="col-box">
+          <h4>📍 Standort / Location</h4>
+          <p><strong>HTU Wien</strong><br>Karlsplatz 13, 1040 Wien<br>Hauptgebäude · 1. Hof · Stiege 4 · EG</p>
+          <p><a href="https://tuw-maps.tuwien.ac.at/?q=ACEG36" target="_blank">→ TU Wien Campusplan</a></p>
+          <p><a href="https://maps.google.com/?q=TU+Wien+Hauptgeb%C3%A4ude,+Karlsplatz+13,+1040+Wien" target="_blank">→ Google Maps</a></p>
+        </div>
+        <div class="col-box">
+          <h4>✉️ Kontakt / Contact</h4>
+          <p>📧 <a href="mailto:antira@htu.at">antira@htu.at</a></p>
+          <p>📸 <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a></p>
+          <p>🌐 <a href="https://htu.at/antirassismus" target="_blank">htu.at/antirassismus</a></p>
+          <p>🔔 <a href="https://forms.htu.at/meldestelle" target="_blank">Anonyme Meldestelle</a></p>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <h2>Veranstaltungen / Events</h2>
+
+      <p>Alle Veranstaltungen sind offen für alle TU Wien Studierenden. Aktuelles auf <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a>.</p>
+
+      <table class="t">
+        <thead>
+          <tr><th>Datum</th><th>Veranstaltung / Event</th><th>Ort</th><th>Status</th><th>Anmelden</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>08 Apr 2025</td>
+            <td><strong>Workshop: Sprache &amp; Macht</strong><br><span style="color:#6b778c;font-size:12px;">18:00–20:00</span></td>
+            <td>HTU Wien, Seminarraum EG</td>
+            <td><span class="badge g">Upcoming</span></td>
+            <td><a href="mailto:antira@htu.at?subject=Workshop April">Anmelden →</a></td>
+          </tr>
+          <tr>
+            <td>22 Apr 2025</td>
+            <td><strong>Diskussionsabend: Rassismus in MINT-Fächern</strong><br><span style="color:#6b778c;font-size:12px;">19:00</span></td>
+            <td>HTU Wien, Bibliothek</td>
+            <td><span class="badge g">Upcoming</span></td>
+            <td><a href="mailto:antira@htu.at?subject=Diskussionsabend April">Anmelden →</a></td>
+          </tr>
+          <tr>
+            <td>12 Mai 2025</td>
+            <td><strong>Community Gathering &amp; Solidarity Walk</strong><br><span style="color:#6b778c;font-size:12px;">15:00</span></td>
+            <td>Karlsplatz</td>
+            <td><span class="badge y">In Planung</span></td>
+            <td><a href="mailto:antira@htu.at?subject=Community Mai">Anmelden →</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="expand">
+        <div class="exp-trigger" onclick="tog(this)"><span class="arr">▶</span> Vergangene Veranstaltungen / Past Events</div>
+        <div class="exp-body">
+          <table class="t">
+            <thead><tr><th>Datum</th><th>Event</th><th>Anmerkungen</th></tr></thead>
+            <tbody>
+              <tr><td>14 Feb 2025</td><td>Kino &amp; Diskussion: „Farbe bekennen"</td><td>~30 Teilnehmer·innen</td></tr>
+              <tr><td>30 Jan 2025</td><td>Workshop: Bystander-Intervention</td><td>~20 Teilnehmer·innen</td></tr>
+              <tr><td>10 Dez 2024</td><td>Jahresabschluss: Community Dinner</td><td>~40 Teilnehmer·innen</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <h2>Mitmachen / Get Involved</h2>
+
+      <p>Möchtest du dich aktiv einbringen? Egal ob betroffen oder als Verbündete·r – wir freuen uns über deine Mitarbeit! / Want to get involved as a team member or ally? We'd love to hear from you!</p>
+      <ul>
+        <li>📧 <a href="mailto:antira@htu.at">antira@htu.at</a></li>
+        <li>📸 <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a></li>
+      </ul>
+
+      <hr class="hr">
+
+      <ul>
+        <li><a href="wiki-team.html">Das Team</a></li>
+        <li><a href="#">Projekte</a></li>
+        <li><a href="#">Aufwandsmetrik</a></li>
+      </ul>
+
+      <div class="like-bar">
+        <button class="like-btn" onclick="this.style.background='#e3fcef';this.style.color='#006644';">👍 Like</button>
+        <span>Be the first to like this</span>
+      </div>
+      <div class="comment-box" style="margin-top:18px;">
+        <div class="comment-avatar">A</div>
+        <div class="comment-input">Write a comment…</div>
+      </div>
+    </div>
+
+    <div class="cf-footer">
+      <div>Powered by a free <strong style="color:rgba(255,255,255,0.5);">Atlassian Confluence Community License</strong> granted to admin@htu.at. &nbsp;<a href="#">Evaluate Confluence today.</a></div>
+      <div style="margin-top:4px;">Powered by Atlassian Confluence 9.1.1 &nbsp;·&nbsp; <a href="#">Report a bug</a> &nbsp;·&nbsp; <a href="#">Atlassian News</a></div>
+      <div class="atl">⬡ ATLASSIAN</div>
+    </div>
+  </div>
+</div>
+
+<script>function tog(el){el.classList.toggle('open');el.nextElementSibling.classList.toggle('open');}</script>
+</body>
+</html>

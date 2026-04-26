@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projekte – Referat für antirassistische Arbeit – HTU Confluence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sidebar-bg: #1c2333; --sidebar-hover: #2c3549; --sidebar-text: #c7ccd9;
+    --sidebar-muted: #8993a4; --sidebar-orange: #f4813f;
+    --topbar-h: 48px; --sidebar-w: 280px;
+    --link: #c0392b; --border: #ebecf0; --muted: #6b778c; --text: #172b4d;
+  }
+  html, body { height: 100%; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; background: #fff; color: var(--text); display: flex; flex-direction: column; }
+
+  .topbar { background: var(--sidebar-bg); height: var(--topbar-h); display: flex; align-items: center; padding: 0 16px; gap: 10px; position: sticky; top: 0; z-index: 200; flex-shrink: 0; }
+  .topbar .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .topbar .logo .icon { width: 24px; height: 24px; background: #0052cc; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; }
+  .topbar .space { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .topbar .acts { margin-left: auto; display: flex; gap: 4px; }
+  .topbar .acts a { color: rgba(255,255,255,0.65); font-size: 12px; padding: 5px 10px; border-radius: 3px; text-decoration: none; transition: background .15s; }
+  .topbar .acts a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .topbar .acts .edit { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); color: #fff; }
+
+  .layout { display: flex; flex: 1; overflow: hidden; }
+
+  .sidebar { width: var(--sidebar-w); background: var(--sidebar-bg); flex-shrink: 0; overflow-y: auto; height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+  .sb-head { padding: 14px 16px 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .sb-icon { width: 30px; height: 30px; background: var(--sidebar-orange); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; flex-shrink: 0; }
+  .sb-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .sb-nav { padding: 6px 0; }
+  .sb-item { display: flex; align-items: center; gap: 8px; padding: 7px 16px; color: var(--sidebar-text); text-decoration: none; font-size: 13px; cursor: pointer; border-left: 3px solid transparent; transition: background .1s; }
+  .sb-item:hover { background: var(--sidebar-hover); }
+  .sb-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; }
+  .sb-lbl { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--sidebar-muted); padding: 12px 16px 4px; }
+  .tree-item { display: flex; align-items: center; padding: 5px 16px 5px 24px; font-size: 12.5px; color: var(--sidebar-text); text-decoration: none; cursor: pointer; transition: background .1s; border-left: 3px solid transparent; }
+  .tree-item:hover { background: var(--sidebar-hover); }
+  .tree-item.active { background: var(--sidebar-hover); border-left-color: var(--sidebar-orange); color: #fff; font-weight: 600; }
+  .tree-item.l2 { padding-left: 36px; }
+  .tree-item.l3 { padding-left: 48px; }
+  .tree-item.l4 { padding-left: 58px; }
+
+  .content-wrap { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+  .ctopbar { padding: 9px 40px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); background: #fff; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+  .ctopbar a { color: var(--muted); text-decoration: none; }
+  .ctopbar a:hover { text-decoration: underline; color: var(--link); }
+  .ctopbar .cur { color: var(--text); font-weight: 500; }
+  .ctopbar .cacts { margin-left: auto; display: flex; gap: 6px; }
+  .ctopbar .cacts a { font-size: 12px; color: var(--muted); text-decoration: none; padding: 3px 9px; border: 1px solid var(--border); border-radius: 3px; }
+  .ctopbar .cacts a:hover { background: #f4f5f7; }
+
+  .cmain { padding: 32px 40px 60px; max-width: 900px; }
+  .page-title { font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .byline { font-size: 12px; color: var(--muted); margin-bottom: 28px; }
+  .byline a { color: var(--link); text-decoration: none; }
+
+  .cmain h2 { font-size: 18px; font-weight: 600; color: var(--text); margin: 30px 0 12px; }
+  .cmain h2:first-of-type { margin-top: 0; }
+  .cmain h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 18px 0 7px; }
+  .cmain p { font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+  .cmain a { color: var(--link); text-decoration: none; }
+  .cmain a:hover { text-decoration: underline; }
+  .cmain ul { padding-left: 22px; margin-bottom: 14px; }
+  .cmain li { font-size: 14px; line-height: 1.7; margin-bottom: 3px; }
+  .cmain strong { font-weight: 600; }
+  hr.hr { border: none; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  .info-panel { background: #f4f5f7; border: 1px solid var(--border); border-radius: 3px; padding: 12px 16px; margin: 12px 0; font-size: 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .info-panel .pi { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .info-panel p { margin: 0; }
+
+  /* STATUS BADGES */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .badge.active  { background: #e3fcef; color: #006644; }
+  .badge.ongoing { background: #deebff; color: #0052cc; }
+  .badge.planned { background: #fffae6; color: #974f0c; }
+  .badge.done    { background: #ebecf0; color: #42526e; }
+
+  /* PROJECT CARDS */
+  .project-grid { display: flex; flex-direction: column; gap: 14px; margin: 16px 0 28px; }
+
+  .project-card {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .project-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-color: #b3d4ff; }
+
+  .project-card-header {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+  }
+  .project-card-header .proj-icon {
+    width: 38px; height: 38px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .project-card-header .proj-meta { flex: 1; }
+  .project-card-header .proj-meta h3 { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 4px; }
+  .project-card-header .proj-meta .proj-sub { font-size: 12.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .project-card-header .proj-toggle { color: var(--muted); font-size: 11px; transition: transform .2s; margin-top: 2px; flex-shrink: 0; }
+  .project-card-header.open .proj-toggle { transform: rotate(90deg); }
+
+  .project-card-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid var(--border);
+    background: #fafbfc;
+  }
+  .project-card-body.open { display: block; }
+
+  .proj-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  @media (max-width: 580px) { .proj-detail-grid { grid-template-columns: 1fr; } }
+  .proj-detail-box { background: #fff; border: 1px solid var(--border); border-radius: 3px; padding: 12px; }
+  .proj-detail-box h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 7px; }
+  .proj-detail-box p { font-size: 13px; margin-bottom: 4px; color: var(--text); }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin: 10px 0 4px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: #0052cc; transition: width .3s; }
+  .progress-fill.green { background: #36b37e; }
+  .progress-fill.orange { background: var(--sidebar-orange); }
+  .progress-fill.grey { background: #97a0af; }
+
+  /* TABLE */
+  table.t { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  table.t th { background: #f4f5f7; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 7px 11px; border: 1px solid var(--border); text-align: left; }
+  table.t td { padding: 8px 11px; border: 1px solid var(--border); vertical-align: top; }
+  table.t tr:hover td { background: #fafbfc; }
+
+  /* MEMBER PILL */
+  .member-pill { display: inline-flex; align-items: center; gap: 5px; background: #f4f5f7; border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px 3px 4px; font-size: 12px; margin: 3px 4px 3px 0; }
+  .member-pill .av { width: 20px; height: 20px; border-radius: 50%; background: var(--sidebar-bg); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .page-card { display: flex; align-items: center; gap: 12px; padding: 11px 14px; background: #fff; border: 1px solid var(--border); border-radius: 3px; text-decoration: none; color: var(--text); transition: background .1s, border-color .15s; margin: 7px 0; }
+  .page-card:hover { background: #f4f5f7; border-color: #b3d4ff; }
+  .page-card .pci { font-size: 20px; }
+  .page-card .pct { font-size: 14px; font-weight: 600; color: var(--link); }
+  .page-card .pcs { font-size: 12px; color: var(--muted); }
+
+  .like-bar { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+  .like-btn { display: flex; align-items: center; gap: 5px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 3px; background: #fff; cursor: pointer; font-size: 13px; color: var(--muted); font-family: inherit; transition: background .1s; }
+  .like-btn:hover { background: #f4f5f7; }
+  .comment-box { margin-top: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: #0052cc; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .comment-input { flex: 1; border: 1px solid var(--border); border-radius: 3px; padding: 8px 12px; font-size: 13px; color: var(--muted); background: #f4f5f7; }
+
+  .cf-footer { background: var(--sidebar-bg); color: rgba(255,255,255,0.35); padding: 20px 40px; font-size: 11.5px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); }
+  .cf-footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 5px; }
+  .cf-footer .atl { margin-top: 8px; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.22); letter-spacing: .12em; text-transform: uppercase; }
+
+  @media (max-width: 768px) { .sidebar { display: none; } .cmain { padding: 20px 16px 40px; } .ctopbar { padding: 8px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="#" class="logo"><div class="icon">C</div> Confluence</a>
+  <span class="space">/ HTU</span>
+  <div class="acts">
+    <a href="#" class="edit">✏️ Edit</a>
+    <a href="#">💬 View inline comments</a>
+    <a href="#">☆ Save for later</a>
+    <a href="#">👁 Watch</a>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">
+      <div class="sb-icon">H</div>
+      <div class="sb-name">HTU</div>
+    </div>
+    <div class="sb-nav">
+      <a class="sb-item active"><span>📄</span> Pages</a>
+      <a class="sb-item"><span>📅</span> Calendars</a>
+    </div>
+    <div class="sb-lbl">PAGE TREE</div>
+    <a href="#" class="tree-item l2">HTU Wien (Hochschülerinnen- und Hochschülerschaft…)</a>
+    <a href="#" class="tree-item l3">Universitätsvertretung (UV)</a>
+    <a href="#" class="tree-item l3">Vorsitz</a>
+    <a href="#" class="tree-item l3" style="color:#fff; font-weight:600;">▾ Referate</a>
+    <a href="wiki-antirassismus.html" class="tree-item l4">Referat für antirassistische Arbeit (AntiRa)</a>
+    <a href="wiki-team.html" class="tree-item" style="padding-left:70px; font-size:12px;">Das Team</a>
+    <a href="wiki-projekte.html" class="tree-item active" style="padding-left:70px; font-size:12px;">Projekte</a>
+    <a href="#" class="tree-item l4">Referat für Ausländische Studierende (AuRef)</a>
+    <a href="#" class="tree-item l4">Referat für Barrierefreiheit (BarRef)</a>
+    <a href="#" class="tree-item l4">Referat für Bildung und Politik (Bipol)</a>
+    <a href="#" class="tree-item l4">Referat für Digitalisierung und Infrastruktur (Infra)</a>
+    <a href="#" class="tree-item l4">Referat für Gleichbehandlung und Feminismus (Gleichref)</a>
+    <a href="#" class="tree-item l4">Referat für Internationale Angelegenheiten (IAref)</a>
+    <a href="#" class="tree-item l4">Referat für kritische Gesellschaftspolitik (Kripo)</a>
+    <a href="#" class="tree-item l4">Referat für Nachhaltigkeit</a>
+    <a href="#" class="tree-item l4">Referat für Organisation und Kultur (Ork)</a>
+    <a href="#" class="tree-item l4">Referat für Queer-Angelegenheiten</a>
+    <a href="#" class="tree-item l4">Referat für Sozialpolitik (Sozref)</a>
+    <a href="#" class="tree-item l4">Referat für Sport</a>
+  </aside>
+
+  <div class="content-wrap">
+    <div class="ctopbar">
+      <a href="#">Pages</a><span>/</span><span>…</span><span>/</span>
+      <a href="#">Referate</a><span>/</span>
+      <a href="wiki-antirassismus.html">Referat für antirassistische Arbeit (AntiRa)</a><span>/</span>
+      <span class="cur">Projekte</span>
+      <div class="cacts"><a href="#">📊 Analytics</a></div>
+    </div>
+
+    <div class="cmain">
+      <h1 class="page-title">Projekte / Projects</h1>
+      <p class="byline">Created by <a href="#">Hassan</a>, last updated on <a href="#">März 2025</a> · 2 minute read</p>
+
+      <div class="info-panel">
+        <span class="pi">📋</span>
+        <p>Übersicht aller laufenden und geplanten Projekte des Referats für antirassistische Arbeit. / Overview of all ongoing and planned projects of the Department for Anti-Racist Work. Click on a project to expand details.</p>
+      </div>
+
+      <!-- SUMMARY TABLE -->
+      <h2>Übersicht / Summary</h2>
+
+      <table class="t">
+        <thead>
+          <tr>
+            <th>Projekt / Project</th>
+            <th>Verantwortlich / Lead</th>
+            <th>Zeitraum / Timeline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AntiRa Awareness Week</strong></td>
+            <td>Hassan</td>
+            <td>Apr – Mai 2025</td>
+            <td><span class="badge active">Active</span></td>
+          </tr>
+          <tr>
+            <td><strong>Workshop-Reihe: Alltagsrassismus</strong></td>
+            <td>Hannah</td>
+            <td>Okt 2024 – Jun 2025</td>
+            <td><span class="badge ongoing">Ongoing</span></td>
+          </tr>
+          <tr>
+            <td><strong>Beratungshandbuch / Counselling Guide</strong></td>
+            <td>Pavan</td>
+            <td>Jan – Jun 2025</td>
+            <td><span class="badge ongoing">Ongoing</span></td>
+          </tr>
+          <tr>
+            <td><strong>Community Netzwerk Wien</strong></td>
+            <td>Hassan, Hannah</td>
+            <td>Mai – Sep 2025</td>
+            <td><span class="badge planned">Planned</span></td>
+          </tr>
+          <tr>
+            <td><strong>Jahresbericht 2024</strong></td>
+            <td>Pavan</td>
+            <td>Dez 2024 – Feb 2025</td>
+            <td><span class="badge done">Done</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <hr class="hr">
+
+      <!-- PROJECT CARDS -->
+      <h2>Projektdetails / Project Details</h2>
+
+      <!-- PROJECT 1 -->
+      <div class="project-card">
+        <div class="project-card-header" onclick="toggleProject(this)">
+          <div class="proj-icon" style="background:#e3fcef;">🗓️</div>
+          <div class="proj-meta">
+            <h3>AntiRa Awareness Week</h3>
+            <div class="proj-sub">
+              <span class="badge active">Active</span>
+              <span>📅 Apr – Mai 2025</span>
+              <span>👤 Lead: Hassan</span>
+            </div>
+          </div>
+          <span class="proj-toggle">▶</span>
+        </div>
+        <div class="project-card-body">
+          <p style="margin-top:14px;">Eine einwöchige Veranstaltungsreihe rund um das Thema Antirassismus an der TU Wien – mit Workshops, Podiumsdiskussionen, Filmvorführungen und einem Community-Event zum Abschluss. / A week-long series of events around anti-racism at TU Wien, including workshops, panel discussions, film screenings and a closing community event.</p>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Fortschritt / Progress</span><span>60%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div>
+          </div>
+
+          <div class="proj-detail-grid">
+            <div class="proj-detail-box">
+              <h4>📌 Ziele / Goals</h4>
+              <p>• Sensibilisierung der TU Wien Community</p>
+              <p>• Mindestens 4 Veranstaltungen</p>
+              <p>• 100+ Teilnehmer·innen gesamt</p>
+              <p>• Mediale Begleitung via Instagram</p>
+            </div>
+            <div class="proj-detail-box">
+              <h4>👥 Team</h4>
+              <div style="margin-top:4px;">
+                <span class="member-pill"><div class="av">H</div> Hassan</span>
+                <span class="member-pill"><div class="av">H</div> Hannah</span>
+                <span class="member-pill"><div class="av">P</div> Pavan</span>
+              </div>
+              <h4 style="margin-top:12px;">🔗 Links</h4>
+              <p><a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank">@antirassismus.htuwien</a></p>
+            </div>
+          </div>
+
+          <table class="t">
+            <thead><tr><th>Meilenstein / Milestone</th><th>Datum</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Programm festlegen</td><td>01 Apr 2025</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Referent·innen einladen</td><td>10 Apr 2025</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Social Media Kampagne starten</td><td>20 Apr 2025</td><td><span class="badge active">Active</span></td></tr>
+              <tr><td>Veranstaltungswoche</td><td>05–09 Mai 2025</td><td><span class="badge planned">Planned</span></td></tr>
+              <tr><td>Abschlussbericht</td><td>20 Mai 2025</td><td><span class="badge planned">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROJECT 2 -->
+      <div class="project-card">
+        <div class="project-card-header" onclick="toggleProject(this)">
+          <div class="proj-icon" style="background:#deebff;">📚</div>
+          <div class="proj-meta">
+            <h3>Workshop-Reihe: Alltagsrassismus</h3>
+            <div class="proj-sub">
+              <span class="badge ongoing">Ongoing</span>
+              <span>📅 Okt 2024 – Jun 2025</span>
+              <span>👤 Lead: Hannah</span>
+            </div>
+          </div>
+          <span class="proj-toggle">▶</span>
+        </div>
+        <div class="project-card-body">
+          <p style="margin-top:14px;">Eine laufende Workshop-Reihe, die Studierende für alltägliche Formen von Rassismus sensibilisiert – von Sprache und Mikroaggressionen bis hin zu strukturellen Ungleichheiten. / An ongoing workshop series raising awareness of everyday forms of racism – from language and microaggressions to structural inequalities.</p>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Fortschritt / Progress</span><span>70%</span></div>
+            <div class="progress-bar"><div class="progress-fill green" style="width:70%;"></div></div>
+          </div>
+
+          <div class="proj-detail-grid">
+            <div class="proj-detail-box">
+              <h4>📌 Ziele / Goals</h4>
+              <p>• 6 Workshops im Semester</p>
+              <p>• Interaktives Format, keine Vorkenntnisse nötig</p>
+              <p>• Workshopmaterial für Download bereitstellen</p>
+            </div>
+            <div class="proj-detail-box">
+              <h4>👥 Team</h4>
+              <div style="margin-top:4px;">
+                <span class="member-pill"><div class="av">H</div> Hannah</span>
+                <span class="member-pill"><div class="av">H</div> Hassan</span>
+              </div>
+              <h4 style="margin-top:12px;">📊 Bisherige Workshops</h4>
+              <p>4 von 6 abgeschlossen</p>
+            </div>
+          </div>
+
+          <table class="t">
+            <thead><tr><th>Workshop</th><th>Datum</th><th>Teilnehmer·innen</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Sprache &amp; Macht</td><td>Okt 2024</td><td>22</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Mikroaggressionen im Alltag</td><td>Nov 2024</td><td>18</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Bystander-Intervention</td><td>Jan 2025</td><td>20</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Rassismus in MINT-Fächern</td><td>Feb 2025</td><td>27</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>Struktureller Rassismus</td><td>Apr 2025</td><td>–</td><td><span class="badge active">Active</span></td></tr>
+              <tr><td>Abschluss &amp; Reflexion</td><td>Jun 2025</td><td>–</td><td><span class="badge planned">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROJECT 3 -->
+      <div class="project-card">
+        <div class="project-card-header" onclick="toggleProject(this)">
+          <div class="proj-icon" style="background:#fffae6;">📖</div>
+          <div class="proj-meta">
+            <h3>Beratungshandbuch / Counselling Guide</h3>
+            <div class="proj-sub">
+              <span class="badge ongoing">Ongoing</span>
+              <span>📅 Jan – Jun 2025</span>
+              <span>👤 Lead: Pavan</span>
+            </div>
+          </div>
+          <span class="proj-toggle">▶</span>
+        </div>
+        <div class="project-card-body">
+          <p style="margin-top:14px;">Erstellung eines internen Leitfadens für die Beratungsarbeit des Referats – für neue Teammitglieder und als Referenz bei Diskriminierungsfällen. / Creating an internal guide for the department's counselling work – for new team members and as a reference in discrimination cases.</p>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Fortschritt / Progress</span><span>40%</span></div>
+            <div class="progress-bar"><div class="progress-fill orange" style="width:40%;"></div></div>
+          </div>
+
+          <div class="proj-detail-grid">
+            <div class="proj-detail-box">
+              <h4>📌 Inhalte / Contents</h4>
+              <p>• Rechtliche Grundlagen (UG, AGG)</p>
+              <p>• Gesprächsleitfaden für Beratungsgespräche</p>
+              <p>• Weitervermittlung an externe Stellen</p>
+              <p>• Fallbeispiele (anonymisiert)</p>
+            </div>
+            <div class="proj-detail-box">
+              <h4>👥 Team</h4>
+              <div style="margin-top:4px;">
+                <span class="member-pill"><div class="av">P</div> Pavan</span>
+                <span class="member-pill"><div class="av">H</div> Hassan</span>
+              </div>
+              <h4 style="margin-top:12px;">📁 Format</h4>
+              <p>PDF + Confluence-Seite (intern)</p>
+            </div>
+          </div>
+
+          <table class="t">
+            <thead><tr><th>Kapitel / Chapter</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>1. Einleitung &amp; Leitbild</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>2. Rechtliche Grundlagen</td><td><span class="badge done">Done</span></td></tr>
+              <tr><td>3. Gesprächsführung</td><td><span class="badge active">In Progress</span></td></tr>
+              <tr><td>4. Weitervermittlung</td><td><span class="badge planned">Planned</span></td></tr>
+              <tr><td>5. Fallbeispiele</td><td><span class="badge planned">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROJECT 4 -->
+      <div class="project-card">
+        <div class="project-card-header" onclick="toggleProject(this)">
+          <div class="proj-icon" style="background:#f3f0ff;">🌍</div>
+          <div class="proj-meta">
+            <h3>Community Netzwerk Wien</h3>
+            <div class="proj-sub">
+              <span class="badge planned">Planned</span>
+              <span>📅 Mai – Sep 2025</span>
+              <span>👤 Lead: Hassan, Hannah</span>
+            </div>
+          </div>
+          <span class="proj-toggle">▶</span>
+        </div>
+        <div class="project-card-body">
+          <p style="margin-top:14px;">Aufbau eines Netzwerks zwischen dem AntiRa-Referat und anderen antirassistischen Organisationen in Wien – für gemeinsame Veranstaltungen, Ressourcenteilung und gegenseitige Unterstützung. / Building a network between the AntiRa department and other anti-racist organisations in Vienna – for joint events, resource sharing and mutual support.</p>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Fortschritt / Progress</span><span>10%</span></div>
+            <div class="progress-bar"><div class="progress-fill grey" style="width:10%;"></div></div>
+          </div>
+
+          <div class="proj-detail-grid">
+            <div class="proj-detail-box">
+              <h4>🤝 Potenzielle Partner</h4>
+              <p>• Diakonie Flüchtlingsdienst</p>
+              <p>• Integrationshaus Wien</p>
+              <p>• Volkshilfe – perspektivo</p>
+              <p>• Andere ÖH-Referate</p>
+            </div>
+            <div class="proj-detail-box">
+              <h4>👥 Team</h4>
+              <div style="margin-top:4px;">
+                <span class="member-pill"><div class="av">H</div> Hassan</span>
+                <span class="member-pill"><div class="av">H</div> Hannah</span>
+                <span class="member-pill"><div class="av">P</div> Pavan</span>
+              </div>
+              <h4 style="margin-top:12px;">📅 Kickoff</h4>
+              <p>Mai 2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 5 (Done) -->
+      <div class="project-card">
+        <div class="project-card-header" onclick="toggleProject(this)">
+          <div class="proj-icon" style="background:#ebecf0;">📊</div>
+          <div class="proj-meta">
+            <h3>Jahresbericht 2024 / Annual Report 2024</h3>
+            <div class="proj-sub">
+              <span class="badge done">Done</span>
+              <span>📅 Dez 2024 – Feb 2025</span>
+              <span>👤 Lead: Pavan</span>
+            </div>
+          </div>
+          <span class="proj-toggle">▶</span>
+        </div>
+        <div class="project-card-body">
+          <p style="margin-top:14px;">Dokumentation der Arbeit des Referats im Studienjahr 2023/24 – Beratungsfälle, Veranstaltungen, politische Stellungnahmen und Ausblick. / Documentation of the department's work in the 2023/24 academic year – counselling cases, events, political statements and outlook.</p>
+
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Fortschritt / Progress</span><span>100%</span></div>
+            <div class="progress-bar"><div class="progress-fill green" style="width:100%;"></div></div>
+          </div>
+
+          <div class="proj-detail-grid">
+            <div class="proj-detail-box">
+              <h4>📊 Ergebnisse / Results</h4>
+              <p>• 34 Beratungsgespräche</p>
+              <p>• 8 Veranstaltungen, 180+ Teilnehmer·innen</p>
+              <p>• 3 politische Stellungnahmen</p>
+              <p>• Instagram: +250 Follower</p>
+            </div>
+            <div class="proj-detail-box">
+              <h4>👥 Team</h4>
+              <div style="margin-top:4px;">
+                <span class="member-pill"><div class="av">P</div> Pavan</span>
+                <span class="member-pill"><div class="av">H</div> Hassan</span>
+              </div>
+              <h4 style="margin-top:12px;">📁 Dokument</h4>
+              <p><a href="#">Jahresbericht_2024.pdf</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <a href="wiki-antirassismus.html" class="page-card">
+        <span class="pci">←</span>
+        <div>
+          <div class="pct">Zurück zur Hauptseite / Back to main page</div>
+          <div class="pcs">Referat für antirassistische Arbeit (AntiRa)</div>
+        </div>
+      </a>
+
+      <div class="like-bar">
+        <button class="like-btn" onclick="this.style.background='#e3fcef';this.style.color='#006644';">👍 Like</button>
+        <span>Be the first to like this</span>
+      </div>
+      <div class="comment-box" style="margin-top:18px;">
+        <div class="comment-avatar">A</div>
+        <div class="comment-input">Write a comment…</div>
+      </div>
+    </div>
+
+    <div class="cf-footer">
+      <div>Powered by a free <strong style="color:rgba(255,255,255,0.5);">Atlassian Confluence Community License</strong> granted to admin@htu.at. &nbsp;<a href="#">Evaluate Confluence today.</a></div>
+      <div style="margin-top:4px;">Powered by Atlassian Confluence 9.1.1 &nbsp;·&nbsp; <a href="#">Report a bug</a> &nbsp;·&nbsp; <a href="#">Atlassian News</a></div>
+      <div class="atl">⬡ ATLASSIAN</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleProject(header) {
+    header.classList.toggle('open');
+    header.nextElementSibling.classList.toggle('open');
+  }
+</script>
+</body>
+</html>

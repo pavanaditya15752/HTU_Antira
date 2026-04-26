@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rassismus im Studium – HTU Wien</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* HTU Wien colour palette – dark navy blue from live site */
+  :root {
+    --htu-teal: #1e2a4a;
+    --htu-teal-dark: #161f38;
+    --htu-teal-light: #eaecf3;
+    --htu-text: #1a1a1a;
+    --htu-muted: #555;
+    --htu-border: #ddd;
+    --htu-bg: #fff;
+    --htu-bg-light: #f7f7f7;
+    --htu-link: #1e2a4a;
+    --htu-accent: #c0392b;
+    --max-width: 780px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--htu-bg);
+    color: var(--htu-text);
+    font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ── TOP NAV (mimicking HTU header) ── */
+  .site-header {
+    background: var(--htu-teal-dark);
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .site-header .logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .site-header .logo span { opacity: 0.6; font-weight: 300; margin-left: 6px; font-size: 14px; }
+  .header-nav { display: flex; gap: 6px; align-items: center; }
+  .header-nav a {
+    color: rgba(255,255,255,0.82);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 3px;
+    transition: background 0.15s;
+  }
+  .header-nav a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    background: var(--htu-bg-light);
+    border-bottom: 1px solid var(--htu-border);
+    padding: 10px 32px;
+    font-size: 13px;
+    color: var(--htu-muted);
+  }
+  .breadcrumb a { color: var(--htu-link); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .breadcrumb span { margin: 0 6px; }
+
+  /* ── PAGE TITLE BAND ── */
+  .page-title-band {
+    background: var(--htu-teal);
+    color: #fff;
+    padding: 36px 32px 32px;
+  }
+  .page-title-band h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    max-width: var(--max-width);
+  }
+
+  /* ── SOCIAL LINKS ROW ── */
+  .social-row {
+    background: var(--htu-teal-dark);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .social-row-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-right: 4px;
+  }
+  .social-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 13px;
+    border-radius: 100px;
+    transition: background 0.15s;
+  }
+  .social-pill:hover { background: rgba(255,255,255,0.22); }
+  .social-pill svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+
+  /* ── MAIN LAYOUT ── */
+  .page-wrap {
+    max-width: calc(var(--max-width) + 64px);
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .page-wrap p {
+    margin-bottom: 18px;
+    color: var(--htu-text);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .page-wrap h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--htu-teal-dark);
+    margin: 40px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--htu-teal-light);
+    line-height: 1.25;
+  }
+
+  .page-wrap h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--htu-text);
+    margin: 24px 0 6px;
+  }
+
+  .page-wrap a { color: var(--htu-link); text-decoration: underline; }
+  .page-wrap a:hover { color: var(--htu-teal-dark); }
+
+  .page-wrap strong { font-weight: 700; }
+
+  /* ── ANON NOTICE BOX ── */
+  .notice-box {
+    background: var(--htu-teal-light);
+    border-left: 4px solid var(--htu-teal);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    margin: 24px 0 32px;
+    font-size: 15px;
+  }
+  .notice-box a { color: var(--htu-teal-dark); font-weight: 600; }
+
+  /* ── EVENTS TABS ── */
+  .events-tabs {
+    display: flex;
+    border-bottom: 2px solid var(--htu-border);
+    margin-bottom: 0;
+    margin-top: 8px;
+  }
+  .tab-btn {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--htu-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active { color: var(--htu-teal); border-bottom-color: var(--htu-teal); }
+  .tab-btn:hover:not(.active) { color: var(--htu-text); }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ── EVENT LIST ── */
+  .event-list { list-style: none; margin: 0; padding: 0; }
+  .event-item {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--htu-border);
+    align-items: start;
+  }
+  .event-item:last-child { border-bottom: none; }
+
+  .event-date-box {
+    background: var(--htu-teal);
+    color: #fff;
+    border-radius: 4px;
+    text-align: center;
+    padding: 8px 4px;
+    line-height: 1.1;
+  }
+  .event-date-box .day { font-size: 24px; font-weight: 700; display: block; }
+  .event-date-box .mon { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; display: block; margin-top: 2px; }
+
+  .event-body h3 { margin: 0 0 4px; font-size: 15px; color: var(--htu-teal-dark); }
+  .event-body .event-meta { font-size: 13px; color: var(--htu-muted); margin-bottom: 4px; }
+  .event-body p { font-size: 14px; margin-bottom: 6px; color: #333; line-height: 1.55; }
+  .event-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: var(--htu-teal-light);
+    color: var(--htu-teal-dark);
+    margin-right: 6px;
+  }
+  .event-tag.past { background: #f0f0f0; color: #777; }
+  .event-signup {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--htu-teal);
+    text-decoration: none;
+  }
+  .event-signup:hover { text-decoration: underline; }
+
+  /* ── GALLERY ── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+  @media (max-width: 520px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  .gallery-tile {
+    aspect-ratio: 1;
+    background: var(--htu-teal-light);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--htu-border);
+    transition: opacity 0.15s;
+  }
+  .gallery-tile:hover { opacity: 0.85; }
+
+  .gallery-tile-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+    background: linear-gradient(135deg, var(--htu-teal-light), #c5e0e0);
+  }
+  .gallery-tile-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(19,79,79,0.82);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 8px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .gallery-tile:hover .gallery-tile-label { opacity: 1; }
+
+  .gallery-ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--htu-teal);
+    text-decoration: none;
+  }
+  .gallery-ig-link:hover { text-decoration: underline; }
+  .gallery-ig-link svg { fill: var(--htu-teal); width: 16px; height: 16px; }
+
+  /* ── CONTACT ORGS ── */
+  .contact-list { list-style: none; padding: 0; margin: 0; }
+  .contact-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--htu-border);
+  }
+  .contact-list li:last-child { border-bottom: none; }
+  .contact-list h3 { margin: 0 0 3px; font-size: 15px; }
+  .contact-list h3 a { color: var(--htu-link); text-decoration: none; font-weight: 700; }
+  .contact-list h3 a:hover { text-decoration: underline; }
+  .contact-list .contact-details { font-size: 14px; color: var(--htu-muted); }
+  .contact-list .contact-details a { color: var(--htu-muted); font-size: 14px; }
+
+  /* ── MAP BLOCK ── */
+  .map-block {
+    margin: 8px 0 20px;
+    border: 1px solid var(--htu-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .map-block iframe { display: block; width: 100%; height: 280px; border: none; }
+  .map-address {
+    background: var(--htu-bg-light);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--htu-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 1px solid var(--htu-border);
+  }
+  .map-address a { color: var(--htu-link); text-decoration: none; font-size: 13px; font-weight: 600; }
+  .map-address a:hover { text-decoration: underline; }
+
+  /* ── JOIN BOX ── */
+  .join-box {
+    background: var(--htu-teal);
+    color: #fff;
+    padding: 28px 28px;
+    border-radius: 4px;
+    margin-top: 16px;
+  }
+  .join-box h2 {
+    color: #fff;
+    border-bottom-color: rgba(255,255,255,0.2);
+    margin-top: 0;
+    font-size: 20px;
+  }
+  .join-box p { color: rgba(255,255,255,0.88); margin-bottom: 14px; }
+  .join-box a { color: #fff; font-weight: 700; }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 1px solid var(--htu-border); margin: 36px 0; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--htu-teal-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 32px;
+    font-size: 13px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 600px) { .site-footer { grid-template-columns: 1fr; } }
+  .site-footer h6 { color: #fff; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; font-weight: 700; }
+  .site-footer a { color: rgba(255,255,255,0.7); text-decoration: none; display: block; margin-bottom: 4px; }
+  .site-footer a:hover { color: #fff; }
+  .site-footer p { margin-bottom: 4px; }
+  .footer-bottom {
+    background: #0d3b3b;
+    padding: 12px 32px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .footer-bottom a { color: rgba(255,255,255,0.45); text-decoration: none; }
+  .footer-bottom a:hover { color: rgba(255,255,255,0.8); }
+
+  @media (max-width: 600px) {
+    .site-header { padding: 0 16px; }
+    .page-title-band { padding: 24px 16px 20px; }
+    .social-row { padding: 10px 16px; }
+    .breadcrumb { padding: 8px 16px; }
+    .page-wrap { padding: 32px 16px 48px; }
+    .site-footer { padding: 24px 16px; }
+    .footer-bottom { padding: 10px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <a href="https://htu.at" class="logo">HTU Wien <span>Hochschüler·innenschaft TU Wien</span></a>
+  <nav class="header-nav">
+    <a href="https://htu.at/beratung">Beratung</a>
+    <a href="https://htu.at/antirassismus" style="background:rgba(255,255,255,0.15); color:#fff;">Antirassismus</a>
+    <a href="https://htu.at/gleich">Gleichbehandlung</a>
+    <a href="https://htu.at/queer">Queer</a>
+  </nav>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="https://htu.at">Start</a>
+  <span>›</span>
+  <a href="https://htu.at/antirassismus">Antirassistische Arbeit</a>
+  <span>›</span>
+  Rassismus im Studium
+</div>
+
+<!-- PAGE TITLE -->
+<div class="page-title-band">
+  <h1>Rassismus im Studium</h1>
+</div>
+
+<!-- SOCIAL ROW -->
+<div class="social-row">
+  <span class="social-row-label">Folge uns</span>
+  <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank" rel="noopener" class="social-pill">
+    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    Instagram @antirassismus.htuwien
+  </a>
+  <a href="https://www.facebook.com/HochschuelerInnenschaftTUWien/" target="_blank" rel="noopener" class="social-pill">
+    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    Facebook
+  </a>
+  <a href="mailto:antira@htu.at" class="social-pill">
+    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    antira@htu.at
+  </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="page-wrap">
+
+  <p>Noch immer sind rassistische Strukturen tief in unserer Gesellschaft verankert – und noch immer fehlt das Bewusstsein dafür an vielen Stellen. Das muss sich ändern, und dafür möchten wir uns aktiv einsetzen. Wir sind ein diverses Team aus Studierenden, denen antirassistische Arbeit eine echte Herzensangelegenheit ist und die sich für ein gleichberechtigtes Miteinander einsetzen.</p>
+
+  <p>Neben einer Anlaufstelle für individuelle Beratung und Unterstützung von Studierenden im Falle rassistischer Diskriminierung bieten wir daher verschiedenste Projekte und Veranstaltungen an, in denen wir uns aktiv für ein diskriminierungsfreies Umfeld an der TU Wien einsetzen. Damit wollen wir für alltägliche Situationen sensibilisieren und vor allem einen sicheren Raum für offenen Austausch schaffen. Denn unser Ziel ist ein von Diversität und Toleranz geprägtes Miteinander – an der Uni und darüber hinaus.</p>
+
+  <div class="notice-box">
+    Willst du anonym Vorfälle von <strong>Diskriminierung aufgrund von Religion, Hautfarbe oder Herkunft</strong> sowie Wünsche und Anregungen melden? Kontaktiere uns über die <a href="https://forms.htu.at/meldestelle">Anonyme Meldestelle</a>.
+  </div>
+
+  <!-- JOURNALDIENSTZEITEN -->
+  <h2>Journaldienstzeiten &amp; Sprechstunde</h2>
+
+  <p>Die Sprechstunden bieten eine Möglichkeit, vertraulich und wenn gewünscht anonym Diskriminierungsfälle an der TU zu melden, unterschiedliche Handlungsmöglichkeiten und Hilfestellungen gemeinsam zu besprechen und dich an die richtigen Anlaufstellen weiterzuleiten.</p>
+
+  <p>Im laufenden Semester bleibt unsere Sprechstunde <strong>ausschließlich nach Terminvereinbarung per E-Mail</strong> an <a href="mailto:antira@htu.at">antira@htu.at</a>. Wir freuen uns auch, einen Zoom-Termin zu vereinbaren, falls du lieber online sprechen möchtest.</p>
+
+  <h3>Standort</h3>
+  <p>
+    <strong>HTU Wien – Referat für antirassistische Arbeit</strong><br>
+    Karlsplatz 13, 1040 Wien<br>
+    Hauptgebäude · 1. Hof · Stiege 4 · Erdgeschoss<br>
+    <a href="https://tuw-maps.tuwien.ac.at/?q=ACEG36">→ TU Wien Campusplan öffnen</a>
+  </p>
+
+  <div class="map-block">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d664.7948406838955!2d16.369700!3d48.200310!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476d07865a29fb2b%3A0x85e0e7e28e05bcb9!2sTU%20Wien%20Hauptgeb%C3%A4ude!5e0!3m2!1sde!2sat!4v1700000000000"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="TU Wien Hauptgebäude, Karlsplatz 13, 1040 Wien">
+    </iframe>
+    <div class="map-address">
+      <span>📍 Karlsplatz 13, 1040 Wien · Hauptgebäude, EG</span>
+      <a href="https://maps.google.com/?q=TU+Wien+Hauptgeb%C3%A4ude,+Karlsplatz+13,+1040+Wien" target="_blank" rel="noopener">In Google Maps öffnen →</a>
+    </div>
+  </div>
+
+  <p>Für Termine außerhalb der Sprechstunden kannst du uns jederzeit per E-Mail unter <a href="mailto:antira@htu.at">antira@htu.at</a> erreichen. Wir melden uns so rasch wie möglich.</p>
+
+  <!-- EVENTS -->
+  <h2>Veranstaltungen</h2>
+
+  <p>Wir organisieren regelmäßig Workshops, Diskussionsabende und Community-Events – offen für alle Studierenden. Aktuelle Ankündigungen findest du auch auf unserem <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank" rel="noopener">Instagram-Kanal @antirassismus.htuwien</a>.</p>
+
+  <div class="events-tabs">
+    <button class="tab-btn active" onclick="switchTab('upcoming', this)">Kommende Veranstaltungen</button>
+    <button class="tab-btn" onclick="switchTab('past', this)">Vergangene Veranstaltungen</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-upcoming">
+    <ul class="event-list">
+      <li class="event-item">
+        <div class="event-date-box">
+          <span class="day">08</span>
+          <span class="mon">Apr 25</span>
+        </div>
+        <div class="event-body">
+          <h3>Workshop: Sprache &amp; Macht</h3>
+          <p class="event-meta">📍 HTU Wien, Seminarraum EG &nbsp;·&nbsp; 18:00–20:00 Uhr</p>
+          <p>In diesem interaktiven Workshop untersuchen wir alltags­rassistische Ausdrücke und reflektieren gemeinsam unsere eigene Kommunikation. Keine Vorkenntnisse erforderlich.</p>
+          <span class="event-tag">Workshop</span>
+          <a href="mailto:antira@htu.at?subject=Anmeldung Workshop April" class="event-signup">→ Anmelden per E-Mail</a>
+        </div>
+      </li>
+      <li class="event-item">
+        <div class="event-date-box">
+          <span class="day">22</span>
+          <span class="mon">Apr 25</span>
+        </div>
+        <div class="event-body">
+          <h3>Diskussionsabend: Rassismus in MINT-Fächern</h3>
+          <p class="event-meta">📍 HTU Wien, Bibliothek &nbsp;·&nbsp; 19:00 Uhr</p>
+          <p>Welche Strukturen begünstigen Rassismus in Technik und Naturwissenschaften? Offene Gesprächsrunde mit Studierenden und Lehrenden.</p>
+          <span class="event-tag">Diskussion</span>
+          <a href="mailto:antira@htu.at?subject=Diskussionsabend April" class="event-signup">→ Anmelden per E-Mail</a>
+        </div>
+      </li>
+      <li class="event-item">
+        <div class="event-date-box">
+          <span class="day">12</span>
+          <span class="mon">Mai 25</span>
+        </div>
+        <div class="event-body">
+          <h3>Community Gathering &amp; Solidarity Walk</h3>
+          <p class="event-meta">📍 Treffpunkt: Karlsplatz &nbsp;·&nbsp; 15:00 Uhr</p>
+          <p>Ein gemeinsamer Spaziergang und offenes Zusammenkommen der Community, gefolgt von einem Austausch im HTU-Büro.</p>
+          <span class="event-tag">Community</span>
+          <a href="mailto:antira@htu.at?subject=Community Gathering Mai" class="event-signup">→ Anmelden per E-Mail</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tab-pane" id="tab-past">
+    <ul class="event-list">
+      <li class="event-item">
+        <div class="event-date-box" style="opacity:0.55;">
+          <span class="day">14</span>
+          <span class="mon">Feb 25</span>
+        </div>
+        <div class="event-body">
+          <h3>Kino &amp; Diskussion: „Farbe bekennen"</h3>
+          <p class="event-meta">Filmvorführung und Diskussion · HTU Wien</p>
+          <span class="event-tag past">Abgeschlossen</span>
+          <a href="#galerie" class="event-signup">→ Zur Galerie</a>
+        </div>
+      </li>
+      <li class="event-item">
+        <div class="event-date-box" style="opacity:0.55;">
+          <span class="day">30</span>
+          <span class="mon">Jan 25</span>
+        </div>
+        <div class="event-body">
+          <h3>Workshop: Bystander-Intervention</h3>
+          <p class="event-meta">Praktische Strategien · HTU Wien</p>
+          <span class="event-tag past">Abgeschlossen</span>
+          <a href="#galerie" class="event-signup">→ Zur Galerie</a>
+        </div>
+      </li>
+      <li class="event-item">
+        <div class="event-date-box" style="opacity:0.55;">
+          <span class="day">10</span>
+          <span class="mon">Dez 24</span>
+        </div>
+        <div class="event-body">
+          <h3>Jahresabschluss: Community Dinner</h3>
+          <p class="event-meta">HTU Wien</p>
+          <span class="event-tag past">Abgeschlossen</span>
+          <a href="#galerie" class="event-signup">→ Zur Galerie</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- GALLERY -->
+  <h2 id="galerie">Galerie</h2>
+
+  <p>Einblicke in unsere Veranstaltungen, Aktionen und den Alltag des Referats. Mehr Fotos und aktuelle Stories findest du auf Instagram.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner">🎨</div>
+      <div class="gallery-tile-label">Workshop Feb 2025</div>
+    </div>
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner" style="background: linear-gradient(135deg,#d0e8e8,#b0d0d0);">🤝</div>
+      <div class="gallery-tile-label">Community Gathering</div>
+    </div>
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner" style="background: linear-gradient(135deg,#c8e0dc,#a8c8c0);">📢</div>
+      <div class="gallery-tile-label">Diskussionsabend</div>
+    </div>
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner" style="background: linear-gradient(135deg,#d4e4d0,#b4c8ac);">🌍</div>
+      <div class="gallery-tile-label">Solidarität-Aktion</div>
+    </div>
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner" style="background: linear-gradient(135deg,#dce0e8,#bcc0cc);">🎬</div>
+      <div class="gallery-tile-label">Filmabend Dez 2024</div>
+    </div>
+    <div class="gallery-tile">
+      <div class="gallery-tile-inner" style="background: linear-gradient(135deg,#e4dcd4,#c8bcb0);">🍽️</div>
+      <div class="gallery-tile-label">Community Dinner</div>
+    </div>
+  </div>
+
+  <p>
+    <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank" rel="noopener" class="gallery-ig-link">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      Mehr Fotos auf Instagram @antirassismus.htuwien →
+    </a>
+  </p>
+
+  <hr>
+
+  <!-- CONTACT ORGS -->
+  <h2>Anlaufstellen / Point of contact in Vienna</h2>
+
+  <p>Weitere Unterstützung für von Rassismus und Diskriminierung betroffene Menschen in Wien:</p>
+
+  <ul class="contact-list">
+    <li>
+      <h3><a href="http://www.samariterbund.net/angebote-hilfsleistungen/hilfe-fuer-gefluechtete/" target="_blank">Arbeiter Samariter Bund Österreich (ASBÖ)</a></h3>
+      <p class="contact-details"><a href="tel:+43189145226">+43 1 89 145 226</a> · <a href="mailto:info@samariterbund.net">info@samariterbund.net</a></p>
+    </li>
+    <li>
+      <h3><a href="http://www.diakonie.at/ueber-uns/traeger-diakonischer-arbeit/diakonie-eine-welt/diakonie-fluechtlingsdienst" target="_blank">Diakonie Flüchtlingsdienst</a></h3>
+      <p class="contact-details"><a href="tel:+4314026754">+43 1 402 67 54</a> · <a href="mailto:fluechtlingsdienst@diakonie.at">fluechtlingsdienst@diakonie.at</a></p>
+    </li>
+    <li>
+      <h3><a href="http://www.interface-wien.at/" target="_blank">Interface – MALVA – Ukraine</a></h3>
+      <p class="contact-details"><a href="tel:+4315245015300">+43 1 524 50 15 / 300</a> · <a href="mailto:malva@interface-wien.at">malva@interface-wien.at</a></p>
+    </li>
+    <li>
+      <h3><a href="http://www.tralalobe.at/beratung/brave-jobberatungsstelle" target="_blank">Tralalobe – Beratungsstelle BRAVE</a></h3>
+      <p class="contact-details"><a href="tel:+436703539737">+43 (0) 670 353 97 37</a> · <a href="mailto:brave@tralalobe.at">brave@tralalobe.at</a></p>
+    </li>
+    <li>
+      <h3><a href="http://www.volkshilfe-wien.at/angebote-services/asyl-migration-integration/beratungszentrum-perspektivo/" target="_blank">Volkshilfe – Beratungsstelle perspektivo</a></h3>
+      <p class="contact-details"><a href="tel:+4367687844755">+43 676 8784 47 55</a> · <a href="mailto:perspektivo@volkshilfe-wien.at">perspektivo@volkshilfe-wien.at</a></p>
+    </li>
+    <li>
+      <h3><a href="http://www.integrationshaus.at/" target="_blank">Integrationshaus Wien</a></h3>
+      <p class="contact-details"><a href="tel:+4312123520">+43-1-212 35 20</a> · <a href="mailto:info@integrationshaus.at">info@integrationshaus.at</a></p>
+    </li>
+  </ul>
+
+  <hr>
+
+  <!-- JOIN -->
+  <div class="join-box">
+    <h2>Bei uns mitarbeiten / Work with us</h2>
+    <p>Möchtest du dich in unserem Themenfeld aktiv einbringen? Egal ob du persönlich betroffen bist oder als Verbündete·r handeln möchtest – wir freuen uns über dein Engagement und deine Perspektive.</p>
+    <p>Komm in unsere Sprechstunde vorbei, schreib uns eine E-Mail oder folge uns auf Instagram, um auf dem Laufenden zu bleiben. Wir freuen uns, dich kennenzulernen!</p>
+    <p>📧 <a href="mailto:antira@htu.at">antira@htu.at</a> &nbsp;·&nbsp; 📸 <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank" rel="noopener">@antirassismus.htuwien</a></p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div>
+    <h6>Herausgeberin</h6>
+    <p><strong style="color:#fff;">Hochschülerinnen- und Hochschülerschaft</strong></p>
+    <p>Karlsplatz 13<br>1040 Wien</p>
+    <p style="margin-top:8px;">Vorsitzende: Astrid Albrecht-Kramreiter</p>
+  </div>
+  <div>
+    <h6>Kontakt</h6>
+    <a href="tel:+4315880149501">+43 1 58801 49501</a>
+    <a href="mailto:sekretariat@htu.at">sekretariat@htu.at</a>
+    <a href="mailto:antira@htu.at">antira@htu.at</a>
+    <a href="https://tuw-maps.tuwien.ac.at/?q=ACEG32" target="_blank">Karlsplatz 13 / Hof 1 / Stiege 4 / EG</a>
+  </div>
+  <div>
+    <h6>Social Media</h6>
+    <a href="https://www.instagram.com/antirassismus.htuwien/" target="_blank" rel="noopener">Instagram: @antirassismus.htuwien</a>
+    <a href="https://www.facebook.com/HochschuelerInnenschaftTUWien/" target="_blank" rel="noopener">Facebook: HTU Wien</a>
+    <div style="margin-top:16px;">
+      <h6>Links</h6>
+      <a href="https://htu.at/impressum">Impressum</a>
+      <a href="https://htu.at/datenschutzerklaerung">Datenschutzerklärung</a>
+      <a href="https://htu.at/sitemap_index.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© HTU Wien</span>
+  <a href="https://htu.at/impressum">Impressum</a>
+  <a href="https://htu.at/datenschutzerklaerung">Datenschutz</a>
+</div>
+
+<script>
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+</script>
+</body>
+</html>
